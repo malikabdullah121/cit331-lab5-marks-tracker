@@ -121,4 +121,3 @@ const broken = {
   read: () => this.label,
 };
 show("F2", broken.read());
-
