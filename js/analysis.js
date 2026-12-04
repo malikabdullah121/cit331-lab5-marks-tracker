@@ -56,3 +56,32 @@ show("O3 original first id still", sampleData[0].id);
  
 show("O4 default sort of numbers", [10, 9, 100, 1].sort());
 show("O5 numeric sort", [10, 9, 100, 1].sort((a, b) => a - b));
+
+
+// ---------- P. chaining ----------
+const citAverage = sampleData
+  .filter(r => r.course === "CIT331")
+  .map(pct)
+  .reduce((sum, p, index, all) => sum + p / all.length, 0);
+show("P1 CIT331 average", Math.round(citAverage));
+ 
+const quizTotal = sampleData
+  .filter(r => r.type === "Quiz")
+  .map(r => r.obtained)
+  .reduce((sum, n) => sum + n, 0);
+show("P2 quiz marks obtained", quizTotal);
+
+// ---------- Q. Group by course with reduce ----------
+const groups = sampleData.reduce((result, r) => {
+  if (!result[r.course]) result[r.course] = [];
+  result[r.course].push(r);
+  return result;
+}, {});
+ 
+for (const [courseCode, list] of Object.entries(groups)) {
+  const avg = list.reduce((sum, r) => sum + pct(r), 0) / list.length;
+  show("Q " + courseCode, `${list.length} records, average ${Math.round(avg)}%`);
+}
+ 
+const courses = [...new Set(sampleData.map(r => r.course))];
+show("Q4 unique courses", courses);
