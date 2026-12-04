@@ -10,3 +10,29 @@ function show(label, value) {
 const pct = (r) => Math.round((r.obtained / r.total) * 100);
  
 show("K0 records", sampleData.length);
+// ---------- K. map: transform every record ----------
+const percentages = sampleData.map(pct);
+show("K1 percentages", percentages);
+ 
+const labels = sampleData.map(r => `${r.course} ${r.type}`);
+show("K2 first three labels", labels.slice(0, 3));
+
+// ---------- L. filter: keep some records ----------
+const failing = sampleData.filter(r => pct(r) < 50);
+show("L1 failing count", failing.length);
+show("L2 failing labels", failing.map(r => `${r.course} ${r.type}`));
+ 
+const cit = sampleData.filter(r => r.course === "CIT331");
+show("L3 CIT331 count", cit.length);
+ 
+const afterRemove = sampleData.filter(r => r.id !== 4);
+show("L4 after removing id 4", afterRemove.length);
+
+// ---------- M. reduce: combine into one value ----------
+const totalObtained = sampleData.reduce((sum, r) => sum + r.obtained, 0);
+const totalPossible = sampleData.reduce((sum, r) => sum + r.total, 0);
+show("M1 obtained / possible", totalObtained + " / " + totalPossible);
+show("M2 weighted percentage", Math.round((totalObtained / totalPossible) * 100));
+ 
+const best = sampleData.reduce((top, r) => (pct(r) > pct(top) ? r : top), sampleData[0]);
+show("M3 best record", `${best.course} ${best.type} ${pct(best)}%`);
