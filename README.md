@@ -17,7 +17,7 @@ HTML5, CSS3 and JavaScript. No frameworks.
  
 ## Author
  
-Malik Abdullah, 24l-0041
+Malik Abdullah, 24l-0040
 # cit331-lab5-marks-tracker
 
 Live site: https://cit331-lab5-marks-tracker-amber.vercel.app/
